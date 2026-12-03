@@ -8,7 +8,7 @@
 <title>عجلة العوالم – غلوج يوسف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0A1626; --bg2:#081120; --panel:#0F2438; --panel2:#122E47; --card:#16324E;
@@ -18,6 +18,7 @@
   --ink:#F8FAFC; --body:#CBD5E1; --muted:#94A3B8;
   --shadow:0 18px 40px rgba(0,0,0,.45);
   --r:18px;
+  --font-main:"Cairo",system-ui,sans-serif;
 }
 body.light{
   --bg:#EEF4FA; --bg2:#E2ECF6; --panel:#FFFFFF; --panel2:#F4F8FC; --card:#FFFFFF;
@@ -26,7 +27,7 @@ body.light{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Cairo",system-ui,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--body);min-height:100vh}
+body{margin:0;font-family:var(--font-main);background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--body);min-height:100vh}
 button,[role="button"],select,input,textarea{font-family:inherit;min-height:44px}
 h1,h2,h3{color:var(--ink);margin:0;line-height:1.35}
 a{color:var(--teal)}
@@ -43,6 +44,26 @@ a{color:var(--teal)}
 .navbtn:hover{border-color:var(--line);color:var(--ink)}
 .iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:18px;display:inline-flex;align-items:center;justify-content:center}
 .iconbtn[aria-pressed="true"]{background:var(--teal);color:var(--teal-dark);border-color:var(--teal)}
+.iconbtn.fontbtn{font-size:13px;font-weight:900;width:auto;min-width:44px;padding:0 10px;letter-spacing:-.2px}
+.iconbtn.fontbtn[aria-expanded="true"]{background:var(--teal);color:var(--teal-dark);border-color:var(--teal)}
+
+/* ===== Font panel ===== */
+.font-panel{position:fixed;top:66px;inset-inline-end:max(14px,calc((100vw - 1160px)/2 + 14px));width:min(350px,calc(100vw - 28px));z-index:95;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.font-panel h3{font-size:17px;margin:0}
+.font-panel .fp-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.font-panel .fp-head .xbtn{width:38px;height:38px;min-height:38px;font-size:15px}
+.font-panel .fp-sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.8}
+.font-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer;color:var(--ink);margin-bottom:8px}
+.font-opt:hover{border-color:var(--teal)}
+.font-opt.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.22)}
+.font-opt .fname{font-weight:900;font-size:15.5px;display:block}
+.font-opt .fdesc{font-size:12.5px;color:var(--muted);font-weight:700;display:block;line-height:1.7}
+.font-opt .fcheck{margin-inline-start:auto;width:26px;height:26px;flex:none;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;font-size:14px;font-weight:900}
+.font-opt.on .fcheck{background:var(--teal);border-color:var(--teal);color:var(--teal-dark)}
+.font-opt .fbadge{background:var(--gold);color:#3A2A00;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;flex:none}
+.fp-preview{font-size:13px;color:var(--muted)}
+#fpImportName{font-size:13px;color:var(--teal);font-weight:800;word-break:break-all}
+.fp-note{background:rgba(245,179,1,.12);border:1px solid var(--gold);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.9;color:var(--ink);margin:10px 0}
 
 /* ===== Buttons ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-weight:800;border-radius:999px;padding:12px 26px;font-size:16px;text-decoration:none}
@@ -237,6 +258,7 @@ body.reduced .confetti{display:none}
       <button class="navbtn" data-nav="ach">الإنجازات</button>
       <button class="iconbtn" id="btnSound" aria-pressed="false" title="كتم الصوت / تشغيله">🔊</button>
       <button class="iconbtn" id="btnMotion" aria-pressed="false" title="تقليل الحركة">🐢</button>
+      <button class="iconbtn fontbtn" id="btnFont" aria-haspopup="true" aria-expanded="false" title="الخط — تغيير خط اللعبة واستيراد خط من جهازك">خط</button>
       <button class="iconbtn" id="btnTheme" title="الوضع الفاتح / الداكن">☀️</button>
       <button class="iconbtn" id="btnFull" title="ملء الشاشة">⛶</button>
     </nav>
@@ -525,6 +547,46 @@ body.reduced .confetti{display:none}
   </div>
 </div>
 
+<!-- Font panel -->
+<div class="font-panel hidden" id="fontPanel" role="dialog" aria-label="اختيار الخط">
+  <div class="fp-head">
+    <h3>🖋️ الخط</h3>
+    <button class="xbtn" id="btnFontClose" title="إغلاق">✕</button>
+  </div>
+  <p class="fp-sub">اختر خط واجهة اللعبة — يتغيّر كل شيء فوراً: العناوين والأزرار والأسئلة والعجلة.</p>
+
+  <button class="font-opt on" data-font="cairo" aria-pressed="true">
+    <span><span class="fname" style="font-family:'Cairo',sans-serif">خط القاهرة Cairo</span><span class="fdesc">الخط المقترح والافتراضي للعبة — واضح ومريح للقراءة</span></span>
+    <span class="fbadge">المقترح</span>
+    <span class="fcheck">✓</span>
+  </button>
+
+  <button class="font-opt" data-font="tajawal" aria-pressed="false">
+    <span><span class="fname" style="font-family:'Tajawal',sans-serif">خط Tajawal</span><span class="fdesc">خط عربي حديث بأسلوب مختلف</span></span>
+    <span class="fcheck">✓</span>
+  </button>
+
+  <button class="font-opt" data-font="system" aria-pressed="false">
+    <span><span class="fname" style="font-family:system-ui,sans-serif">خط النظام</span><span class="fdesc">خط جهازك الافتراضي (System)</span></span>
+    <span class="fcheck">✓</span>
+  </button>
+
+  <button class="font-opt hidden" data-font="custom" aria-pressed="false" id="fontOptCustom">
+    <span><span class="fname" id="fpCustomName">خط مستورد</span><span class="fdesc">الخط الذي استوردته من جهازك</span></span>
+    <span class="fcheck">✓</span>
+  </button>
+
+  <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2,application/x-font-ttf,application/x-font-otf,application/font-woff,application/font-woff2" class="hidden" aria-label="اختر ملف خط من جهازك">
+  <button class="btn btn-gold btn-sm" id="btnImportFont" style="width:100%;margin-top:4px">📥 استيراد خط من جهازك</button>
+  <p id="fpImportName" class="hidden" style="margin:8px 0 0"></p>
+  <p class="hintline" style="margin:6px 0 0">الصيغ المقبولة: TTF و OTF و WOFF و WOFF2</p>
+
+  <div class="fp-note">⚠️ الخط المستورد يعمل <b>لهذه الجلسة فقط</b>: يُطبَّق فوراً على كل واجهة اللعبة، لكنه لا يُحفظ — عند إغلاق الصفحة أو إعادة تحميلها يعود الخط الافتراضي (القاهرة).</div>
+
+  <button class="btn btn-ghost btn-sm" id="btnFontReset" style="width:100%">↩ إعادة الخط الافتراضي (القاهرة)</button>
+  <p class="fp-preview" id="fpCurrent" style="margin:10px 0 0">الخط الحالي: القاهرة Cairo</p>
+</div>
+
 <div class="toast hidden" id="toast"></div>
 
 <script>
@@ -674,7 +736,7 @@ function sndWin(){[523,659,784,1047].forEach(function(f,i){setTimeout(function()
 var SCREENS=["home","topics","game","end","about"];
 function show(name){
  SCREENS.forEach(function(s){$("scr-"+s).classList.toggle("hidden",s!==name);});
- $("helpOverlay").classList.add("hidden");$("achOverlay").classList.add("hidden");
+ $("helpOverlay").classList.add("hidden");$("achOverlay").classList.add("hidden");$("fontPanel").classList.add("hidden");var bf=$("btnFont");if(bf)bf.setAttribute("aria-expanded","false");
  window.scrollTo({top:0});
  if(name==="home")renderHomeStats();
 }
@@ -696,6 +758,83 @@ $("btnMotion").addEventListener("click",function(){var on=document.body.classLis
 $("btnTheme").addEventListener("click",function(){var l=document.body.classList.toggle("light");this.textContent=l?"🌙":"☀️";});
 $("btnFull").addEventListener("click",function(){
  try{ if(document.fullscreenElement)document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){ toast("ملء الشاشة غير متاح في هذا العرض"); }
+});
+
+/* ================= Font picker + import (session only) ================= */
+var FONT_STACKS={
+ cairo:'"Cairo",system-ui,sans-serif',
+ tajawal:'"Tajawal",system-ui,sans-serif',
+ system:'system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif',
+ custom:null
+};
+var FONT_LABELS={cairo:"القاهرة Cairo",tajawal:"Tajawal",system:"خط النظام",custom:"خط مستورد"};
+var currentFontKind="cairo";
+var importedFontFamily=null, importedFontURL=null, importedFace=null;
+function markFontOptions(){
+ document.querySelectorAll(".font-opt").forEach(function(b){
+  var on=b.getAttribute("data-font")===currentFontKind;
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-pressed",String(on));
+ });
+ $("fpCurrent").textContent="الخط الحالي: "+(FONT_LABELS[currentFontKind]||currentFontKind);
+}
+function applyFont(kind){
+ if(kind==="custom"&&!importedFontFamily)return;
+ currentFontKind=kind;
+ var stack=(kind==="custom")?('"'+importedFontFamily+'","Cairo",system-ui,sans-serif'):FONT_STACKS[kind];
+ document.documentElement.style.setProperty("--font-main",stack);
+ document.body.style.fontFamily="var(--font-main)";
+ markFontOptions();
+}
+function closeFontPanel(){$("fontPanel").classList.add("hidden");$("btnFont").setAttribute("aria-expanded","false");}
+function toggleFontPanel(force){
+ var p=$("fontPanel");
+ var show=(typeof force==="boolean")?force:p.classList.contains("hidden");
+ p.classList.toggle("hidden",!show);
+ $("btnFont").setAttribute("aria-expanded",String(show));
+ if(show)markFontOptions();
+}
+$("btnFont").addEventListener("click",function(e){e.stopPropagation();sndClick();toggleFontPanel();});
+$("btnFontClose").addEventListener("click",function(){sndClick();closeFontPanel();});
+document.addEventListener("click",function(e){
+ var p=$("fontPanel");
+ if(!p.classList.contains("hidden")&&!p.contains(e.target)&&e.target!==$("btnFont"))closeFontPanel();
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeFontPanel();});
+document.querySelectorAll(".font-opt").forEach(function(b){
+ b.addEventListener("click",function(){
+  var kind=b.getAttribute("data-font");
+  sndClick();applyFont(kind);
+  toast("تم تطبيق الخط: "+(FONT_LABELS[kind]||kind));
+ });
+});
+$("btnFontReset").addEventListener("click",function(){sndClick();applyFont("cairo");toast("تمت إعادة الخط الافتراضي: القاهرة Cairo");});
+$("btnImportFont").addEventListener("click",function(){sndClick();$("fontFile").click();});
+$("fontFile").addEventListener("change",function(){
+ var file=this.files&&this.files[0];
+ this.value="";
+ if(!file)return;
+ var lower=(file.name||"").toLowerCase();
+ if(!/\.(ttf|otf|woff2?)$/.test(lower)){toast("صيغة غير مدعومة — اختر ملف TTF أو OTF أو WOFF أو WOFF2");return;}
+ if(typeof FontFace==="undefined"||!document.fonts||!document.fonts.add){toast("متصفحك لا يدعم استيراد الخطوط");return;}
+ var niceName=file.name.replace(/\.(ttf|otf|woff2?)$/i,"").replace(/[-_]+/g," ").trim()||"خط مستورد";
+ try{
+  if(importedFontURL){try{URL.revokeObjectURL(importedFontURL);}catch(e){} importedFontURL=null;}
+  if(importedFace&&document.fonts){try{document.fonts.delete(importedFace);}catch(e){}}
+  importedFontURL=URL.createObjectURL(file);
+  importedFontFamily="ImportedGameFont";
+  importedFace=new FontFace(importedFontFamily,"url("+importedFontURL+")");
+  importedFace.load().then(function(face){
+   document.fonts.add(face);
+   FONT_LABELS.custom=niceName;
+   $("fpCustomName").textContent=niceName;
+   $("fpCustomName").style.fontFamily='"'+importedFontFamily+'",sans-serif';
+   $("fontOptCustom").classList.remove("hidden");
+   var info=$("fpImportName");info.textContent="✔ تم استيراد: "+file.name;info.classList.remove("hidden");
+   applyFont("custom");
+   toast("تم تطبيق الخط المستورد: "+niceName);
+  }).catch(function(){toast("تعذّر تحميل هذا الخط — جرّب ملفاً آخر");});
+ }catch(e){toast("تعذّر استيراد الخط — جرّب ملفاً آخر");}
 });
 
 /* ================= Home ================= */
