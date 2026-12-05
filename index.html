@@ -6,6 +6,13 @@
 <meta name="color-scheme" content="dark light" />
 <link rel="icon" href="data:," />
 <title>عجلة العوالم – غلوج يوسف</title>
+<meta name="description" content="عجلة العوالم — لعبة تعلّم تفاعلية للأذكياء الصغار تجعل المراجعة مغامرة ممتعة. إعداد الأستاذ غلوج يوسف.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:title" content="عجلة العوالم – غلوج يوسف">
+<meta property="og:description" content="عجلة العوالم — لعبة تعلّم تفاعلية للأذكياء الصغار تجعل المراجعة مغامرة ممتعة. إعداد الأستاذ غلوج يوسف.">
+<meta property="og:url" content="https://terreyoucef-hue.github.io/ajala-awalim-ghloudj-youssef/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"عجلة العوالم – غلوج يوسف","url":"https://terreyoucef-hue.github.io/ajala-awalim-ghloudj-youssef/","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"DZD"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -242,6 +249,21 @@ body.reduced .confetti{display:none}
 }
 @media (prefers-reduced-motion:reduce){#wheel{transition-duration:.6s}.confetti{display:none}}
 </style>
+
+<style>
+/* ===== تحسينات وصول وانتقالات أصلية — مجموعة D ===== */
+button,a{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,opacity .18s ease}
+button:hover{transform:translateY(-1px)}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #2DD4BF;outline-offset:2px}
+@keyframes ghlFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{animation:ghlFade .45s ease both}
+.panel,.topic{transition:transform .2s ease,box-shadow .2s ease}
+.panel,.topic:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -333,7 +355,7 @@ body.reduced .confetti{display:none}
     </div>
 
     <div class="panel">
-      <h3>✍️ موضوعك الخاص</h3>
+      <h3> موضوعك الخاص</h3>
       <p style="margin:0 0 6px;line-height:1.9">اصنع جولتك بنفسك: ولّد تحديات بالذكاء الاصطناعي حول أي موضوع، أو أدخل أسئلتك يدوياً سؤالاً سؤالاً.</p>
       <div class="lenpick" style="justify-content:flex-start;margin:10px 0">
         <button class="lenbtn on" id="tabAI">🤖 توليد بالذكاء الاصطناعي</button>
@@ -393,7 +415,7 @@ body.reduced .confetti{display:none}
     <div class="game-grid">
       <aside class="side">
         <div class="lvlcard">
-          <h3 id="sideLvlName">🧭 المستوى: مستكشف</h3>
+          <h3 id="sideLvlName"> المستوى: مستكشف</h3>
           <p id="sideLvlDesc">نكتشف الأساسيات ونبني الفهم خطوة خطوة.</p>
         </div>
         <h3 style="font-size:16px;margin:0 0 8px">قطاعات عجلة التحديات</h3>
@@ -421,7 +443,7 @@ body.reduced .confetti{display:none}
     <div class="end">
       <div class="confetti" id="confetti"></div>
       <p style="color:var(--teal);font-weight:800;margin:0">انتهت الجولة</p>
-      <h2 id="endTitle">أحسنت يا بطل المعرفة! 🎉</h2>
+      <h2 id="endTitle">أحسنت يا بطل المعرفة! </h2>
       <div class="bigstars" id="endStars">★★★</div>
       <div class="end-stats">
         <div class="stat"><b id="endPoints">0</b><span>النقاط المحققة</span></div>
@@ -429,7 +451,7 @@ body.reduced .confetti{display:none}
         <div class="stat blue"><b id="endCorrect">0/8</b><span>إجابات صحيحة</span></div>
       </div>
       <div class="new-badges hidden" id="newBadgesBox">
-        <h3 style="color:var(--gold)">🏅 شارات جديدة حققتها</h3>
+        <h3 style="color:var(--gold)"> شارات جديدة حققتها</h3>
         <div class="badges" id="newBadges" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
       </div>
       <div class="confirm-row" style="justify-content:center">
@@ -438,7 +460,7 @@ body.reduced .confetti{display:none}
         <button class="btn btn-ghost" data-nav="home">🏠 العودة للرئيسية</button>
       </div>
       <div class="review hidden" id="reviewBox">
-        <h3>📚 المفاهيم التي تحتاج إلى مراجعة</h3>
+        <h3> المفاهيم التي تحتاج إلى مراجعة</h3>
         <div id="reviewList"></div>
       </div>
     </div>
@@ -448,7 +470,7 @@ body.reduced .confetti{display:none}
   <section id="scr-about" class="hidden">
     <div class="screen-head"><h2>عن اللعبة</h2><p>«عجلة العوالم» لعبة تعلّم تفاعلية تجعل المراجعة مغامرة ممتعة.</p></div>
     <div class="panel">
-      <h3>🎡 فكرة اللعبة</h3>
+      <h3> فكرة اللعبة</h3>
       <p style="line-height:2;margin:6px 0 0">تدير عجلة فيها ستة قطاعات، وكل قطاع يفتح لك نوعاً مختلفاً من التحديات حول الموضوع الذي اخترته. تتدرج الأسئلة عبر ثلاثة مستويات: تبدأ مستكشفاً يبني الفهم، ثم مبدعاً يحلّل ويربط، وتنتهي خبيراً يطبّق ويقرّر. تجمع النقاط، وتحافظ على سلسلة إجاباتك الصحيحة، وتكسب النجوم والشارات.</p>
       <h3 style="margin-top:18px">كيف تُلعب؟</h3>
       <div class="steps">
@@ -479,6 +501,7 @@ body.reduced .confetti{display:none}
 
 <footer>
   <div class="sig">من إعداد الأستاذ غلوج يوسف — ناظر التعليم الابتدائي — مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة — جميع الحقوق محفوظة 2026</div>
+  <div class="sig">من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة جميع الحقوق محفوظة 2026</div>
   <div>لعبة «عجلة العوالم» التعليمية • <button class="navbtn" data-nav="about" style="min-height:36px">عن اللعبة</button> • تلميح: Enter للانطلاق السريع، والمسافة لتدوير العجلة</div>
 </footer>
 
@@ -509,7 +532,7 @@ body.reduced .confetti{display:none}
 <!-- Help modal -->
 <div class="overlay hidden" id="helpOverlay">
   <div class="modal wide" role="dialog" aria-modal="true">
-    <div class="modal-head"><h3>❓ المساعدة — كيف تلعب؟</h3><button class="xbtn" data-close="helpOverlay">✕</button></div>
+    <div class="modal-head"><h3> المساعدة — كيف تلعب؟</h3><button class="xbtn" data-close="helpOverlay">✕</button></div>
     <p style="line-height:2">اختر موضوعاً وطول مباراة، ثم اضغط «ابدأ الجولة». في شاشة اللعب اضغط «أدر العجلة» (أو مفتاح المسافة) فتدور العجلة وتتوقف عند قطاع يحدد نوع التحدي. أجب بنقرة واحدة على الإجابة التي تراها صحيحة — الإجابة حاسمة ولا يمكن التراجع عنها، ما عدا تحدي «رتّب الخطوات» الذي تؤكده بزر خاص بعد ترتيب البطاقات بالأسهم.</p>
     <h3 style="font-size:17px;margin-top:14px">القطاعات ونقاطها</h3>
     <div class="sector-grid" id="helpSectors"></div>
@@ -523,7 +546,7 @@ body.reduced .confetti{display:none}
 <!-- Achievements modal -->
 <div class="overlay hidden" id="achOverlay">
   <div class="modal wide" role="dialog" aria-modal="true">
-    <div class="modal-head"><h3>🏆 الإنجازات</h3><button class="xbtn" data-close="achOverlay">✕</button></div>
+    <div class="modal-head"><h3> الإنجازات</h3><button class="xbtn" data-close="achOverlay">✕</button></div>
     <div class="statsbar" style="margin:6px 0">
       <div class="stat"><b id="acPoints">0</b><span>النقاط</span></div>
       <div class="stat gold"><b id="acStars">0</b><span>النجوم</span></div>
@@ -550,7 +573,7 @@ body.reduced .confetti{display:none}
 <!-- Font panel -->
 <div class="font-panel hidden" id="fontPanel" role="dialog" aria-label="اختيار الخط">
   <div class="fp-head">
-    <h3>🖋️ الخط</h3>
+    <h3> الخط</h3>
     <button class="xbtn" id="btnFontClose" title="إغلاق">✕</button>
   </div>
   <p class="fp-sub">اختر خط واجهة اللعبة — يتغيّر كل شيء فوراً: العناوين والأزرار والأسئلة والعجلة.</p>
